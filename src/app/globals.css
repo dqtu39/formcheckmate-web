@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens ported from the iOS app's DESIGN_SYSTEM.md.
+ * The site is dark-only by design: the app's semantic color system exists to
+ * serve iOS light/dark mode, which has no equivalent obligation on the web.
+ */
+@theme {
+  /* Accent — the app's primary brand color */
+  --color-accent: #ff6b35;
+  --color-accent-dim: rgba(255, 107, 53, 0.15);
+  --color-accent-glow: rgba(255, 107, 53, 0.35);
+
+  /* Score scale, reused here for per-lift fault chips */
+  --color-score-green: #4caf50;
+  --color-score-yellow: #ffc107;
+  --color-score-orange: #ff9800;
+  --color-score-red: #f44336;
+
+  /* Surfaces */
+  --color-bg: #0a0a0b;
+  --color-surface: #141416;
+  --color-surface-2: #1c1c1f;
+  --color-line: rgba(255, 255, 255, 0.08);
+
+  /* Text */
+  --color-ink: #f5f5f7;
+  --color-ink-2: rgba(245, 245, 247, 0.62);
+  --color-ink-3: rgba(245, 245, 247, 0.38);
+
+  /* Typography — the system stack renders as SF Pro on Apple devices, which is
+     the exact typeface used in the app. The app forbids custom fonts. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  /* Radii — matches Radius.sm/md/lg/xl */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  /* Sticky-nav clearance for anchor jumps */
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible focus ring on every interactive element, per the app's a11y rules */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
