@@ -31,9 +31,9 @@ export function Nav() {
     >
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8"
+        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-8"
       >
-        <Wordmark />
+        <Wordmark collapse />
 
         {/* No hamburger — the app's forbidden-patterns list rules it out, and
             four anchors don't need one. They collapse to the CTA on mobile. */}
@@ -50,11 +50,7 @@ export function Nav() {
           ))}
         </ul>
 
-        {/* Hidden below sm: the badge is too wide to sit beside the wordmark at
-            375px, and the hero carries the same CTA a screen-height below. */}
-        <div className="hidden sm:block">
-          <AppStoreBadge size="sm" />
-        </div>
+        <AppStoreBadge size="nav" />
       </nav>
     </header>
   );

@@ -8,29 +8,45 @@ import { config } from "@/config";
  * the app is available. Setting the URL turns every badge on the site into a
  * real link at once.
  */
-export function AppStoreBadge({ size = "md" }: { size?: "md" | "sm" }) {
-  const padding = size === "sm" ? "px-4 py-2.5" : "px-5 py-3.5";
+/**
+ * `nav` is a single-line variant. The stacked two-line badge is 58px tall,
+ * which in a 64px header leaves under 3px of air above it and reads as though
+ * it's falling off the top of the page.
+ */
+export function AppStoreBadge({ size = "md" }: { size?: "md" | "sm" | "nav" }) {
   const available = config.appStoreUrl !== null;
+  const padding =
+    size === "nav" ? "px-3.5 py-2" : size === "sm" ? "px-4 py-2.5" : "px-5 py-3.5";
 
-  const inner = (
-    <>
-      <AppleMark className={size === "sm" ? "h-5 w-5" : "h-6 w-6"} />
-      <span className="text-left leading-tight">
-        <span className="block text-[10px] tracking-wide text-ink-2 uppercase">
-          {available ? "Download on the" : "Coming to the"}
+  const inner =
+    size === "nav" ? (
+      <>
+        <AppleMark className="h-4 w-4" />
+        <span className="text-sm font-semibold whitespace-nowrap">
+          {available ? "App Store" : "Coming soon"}
         </span>
-        <span
-          className={`block font-[family-name:var(--font-rounded)] font-semibold ${
-            size === "sm" ? "text-base" : "text-lg"
-          }`}
-        >
-          App Store
+      </>
+    ) : (
+      <>
+        <AppleMark className={size === "sm" ? "h-5 w-5" : "h-6 w-6"} />
+        <span className="text-left leading-tight">
+          <span className="block text-[10px] tracking-wide text-ink-2 uppercase">
+            {available ? "Download on the" : "Coming to the"}
+          </span>
+          <span
+            className={`block font-[family-name:var(--font-rounded)] font-semibold ${
+              size === "sm" ? "text-base" : "text-lg"
+            }`}
+          >
+            App Store
+          </span>
         </span>
-      </span>
-    </>
-  );
+      </>
+    );
 
-  const base = `inline-flex items-center gap-3 rounded-[var(--radius-md)] ${padding}`;
+  const base = `inline-flex items-center rounded-[var(--radius-md)] ${
+    size === "nav" ? "gap-2" : "gap-3"
+  } ${padding}`;
 
   if (!available) {
     return (
