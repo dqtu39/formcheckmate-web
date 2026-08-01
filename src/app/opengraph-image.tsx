@@ -20,23 +20,28 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 16,
-              background: "#ff6b35",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            {/* Drawn, not typed — a glyph here forces a dynamic font fetch
-                that fails during the build. */}
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 12.5 9.5 18 20 6.5" />
-            </svg>
-          </div>
+          {/* The app mark, drawn rather than typed — a glyph here forces a
+              dynamic font fetch that fails during the build. Geometry is kept
+              in sync with components/ui/Logo.tsx by hand; Satori can't take a
+              className, so it can't reuse that component directly. */}
+          <svg width="64" height="64" viewBox="0 0 1024 1024">
+            <rect width="1024" height="1024" rx="225" fill="#231a18" />
+            <g fill="#f2f2f5">
+              <rect x="145" y="429" width="735" height="37" rx="18.5" />
+              <rect x="265" y="327" width="52" height="237" rx="26" />
+              <rect x="707" y="327" width="52" height="237" rx="26" />
+              <rect x="170" y="277" width="67" height="337" rx="33.5" />
+              <rect x="787" y="277" width="67" height="337" rx="33.5" />
+            </g>
+            <path
+              d="M255 745C360 690 450 630 535 622C625 616 705 670 768 726L812 618"
+              fill="none"
+              stroke="#ff6b35"
+              strokeWidth="40"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
           <div style={{ fontSize: 34, color: "#f5f5f7", fontWeight: 600 }}>
             {config.appName}
           </div>
