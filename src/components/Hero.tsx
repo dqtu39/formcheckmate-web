@@ -35,11 +35,15 @@ export function Hero() {
             {hero.subhead}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          {/* items-stretch, not items-center: the badge is a two-line lockup and
+              the secondary CTA is one line, so centring them left the two
+              sharing no edge. Stretching keeps them the same height even if the
+              badge copy changes from "Coming to the" to "Download on the". */}
+          <div className="mt-9 flex flex-wrap items-stretch gap-4">
             <AppStoreBadge />
             <a
               href="#how-it-works"
-              className="rounded-[var(--radius-md)] border border-line px-5 py-3.5 text-base font-semibold transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center rounded-[var(--radius-md)] border border-line px-5 py-3.5 text-base font-semibold transition-colors hover:border-accent hover:text-accent"
             >
               {hero.secondaryCta}
             </a>

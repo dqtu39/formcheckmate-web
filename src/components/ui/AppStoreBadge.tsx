@@ -15,8 +15,10 @@ import { config } from "@/config";
  */
 export function AppStoreBadge({ size = "md" }: { size?: "md" | "sm" | "nav" }) {
   const available = config.appStoreUrl !== null;
+  // md was 71px tall, which is oversized for a hero CTA and towered over the
+  // secondary button beside it. py-2.5 brings the lockup to ~56px.
   const padding =
-    size === "nav" ? "px-3.5 py-2" : size === "sm" ? "px-4 py-2.5" : "px-5 py-3.5";
+    size === "nav" ? "px-3.5 py-2" : size === "sm" ? "px-4 py-2.5" : "px-5 py-2.5";
 
   const inner =
     size === "nav" ? (
