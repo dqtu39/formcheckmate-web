@@ -34,7 +34,11 @@ export const config = {
 
   siteUrl: resolveSiteUrl(),
 
-  supportEmail: "support@formcheckmate.app",
+  /**
+   * The only contact address on the site (footer and legal pages). Null until
+   * there is a mailbox that receives mail: nothing is shown in its place.
+   */
+  supportEmail: null as string | null,
 
   pricing: {
     annual: "$79.99",

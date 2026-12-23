@@ -43,15 +43,18 @@ To capture from a booted Simulator:
 xcrun simctl io booted screenshot public/screenshots/<name>.png
 ```
 
-### 3. `src/legal.ts` is unreviewed draft text
+### 3. `src/legal.ts` needs a legal review and a contact address
 
-`LEGAL_IS_DRAFT = true` renders a "Draft" banner on `/privacy` and `/terms`.
-The text is ported verbatim from `SettingsView.swift`, where it is also marked
-draft.
+The privacy policy and terms were written from the app's source, not by a
+lawyer. **Do not enter these URLs into App Store Connect until you have reviewed
+them**, including what they leave out: the operator's name, a minimum age and a
+governing law.
 
-**Do not enter these URLs into App Store Connect until the text has been
-reviewed.** When it has: update it here *and* in `SettingsView.swift` so the app
-and the site agree, then set `LEGAL_IS_DRAFT = false`.
+`config.supportEmail` is null, so no address is shown. Set it to a mailbox that
+receives mail before release.
+
+The app's in-app text (`LegalDocumentLink.swift`) is a separate, shorter copy
+and still has to be brought in line.
 
 ## Deploying to Vercel
 

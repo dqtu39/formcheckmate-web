@@ -21,12 +21,14 @@ export function Footer() {
           <Link href="/terms" className="text-ink-2 transition-colors hover:text-ink">
             Terms of Service
           </Link>
-          <a
-            href={`mailto:${config.supportEmail}`}
-            className="text-ink-2 transition-colors hover:text-ink"
-          >
-            {config.supportEmail}
-          </a>
+          {config.supportEmail && (
+            <a
+              href={`mailto:${config.supportEmail}`}
+              className="text-ink-2 transition-colors hover:text-ink"
+            >
+              {config.supportEmail}
+            </a>
+          )}
         </nav>
       </div>
 
