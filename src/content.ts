@@ -18,7 +18,7 @@ export const hero = {
 
 export const trustStrip = [
   "Analysis runs on your device",
-  "Your video never leaves your phone",
+  "Your video is never uploaded",
   "Squat · Deadlift · Bench press",
 ];
 
@@ -128,7 +128,7 @@ export const honesty = {
 
 export const privacy = {
   eyebrow: "Privacy",
-  title: "Your video stays on your phone.",
+  title: "Your video is never uploaded.",
   points: [
     {
       title: "Pose detection is on-device",
@@ -136,20 +136,20 @@ export const privacy = {
         "Apple's Vision framework extracts the keypoints locally. The video file is never uploaded, to us or to anyone else.",
     },
     {
-      title: "Only findings leave, never footage",
+      title: "AI coaching asks first",
       body:
-        "To write the coaching text, the app sends structured findings — the lift, the scores, the names of detected issues. Never the video, never an image.",
+        "If you allow it, the app sends findings, scores, your weights and your coaching answers, including any aches you told it about, to write the notes. Never the video. If you say no, the notes are written on your phone.",
     },
     {
-      title: "Delete it whenever",
+      title: "Your history is backed up, and you can delete it",
       body:
-        "One tap in Settings removes every session from the device immediately.",
+        "You sign in, and your scores and findings are saved to your account. Delete sessions from your phone in Settings, or delete your account to erase what we store.",
     },
   ],
 };
 
 export const pricing = {
-  eyebrow: "Pricing",
+  eyebrow: "Planned pricing",
   title: "Start free. Upgrade if it earns it.",
   free: {
     name: "Free",
@@ -162,26 +162,24 @@ export const pricing = {
       "The full record → correct → retry loop",
     ],
   },
-  // Mirrors the in-app paywall exactly — verified against the running app.
-  // Do not add a fifth benefit that the app doesn't promise.
+  // Only what the app does today. Free is limited to 3 analyses a week and
+  // 7 days of history (FeatureGate.swift); Pro lifts those two limits.
   pro: {
     name: "Pro",
-    badge: "Most popular",
     features: [
-      "Unlimited form analyses",
-      "Full progress history and trends",
-      "Side-by-side reference comparison",
-      "Personalized coaching after every set",
+      "Unlimited form analyses, not 3 a week",
+      "Your whole session history, past the free 7 days",
+      "All three lifts and the same checks as Free",
     ],
   },
   disclosure:
-    "Payment is charged to your Apple ID at confirmation of purchase. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.",
+    "FormCheckMate is not on the App Store yet. Prices are planned and may change. Subscriptions will be charged to your Apple Account and renew automatically unless cancelled at least 24 hours before the end of the current period.",
 };
 
 export const faq = [
   {
     q: "Why does the camera have to be side-on?",
-    a: "Depth, torso angle, and bar path are only measurable from the side. Testing showed pose detection holds up well from a fixed side view and collapses when the camera moves, so the app enforces the setup that actually works rather than pretending any angle is fine.",
+    a: "Depth, torso angle, and bar path are only measurable from the side. So the app asks for a fixed side view and checks your framing, rather than pretending any angle is fine.",
   },
   {
     q: "Does this replace a coach?",
@@ -193,11 +191,11 @@ export const faq = [
   },
   {
     q: "What data leaves my phone?",
-    a: "Structured findings only: the exercise, the scores, and the names of the detected issues, which are used to generate the written coaching. Your video is analyzed on-device and stays there.",
+    a: "Never your video. Your sign-in details, your coaching answers and your session history (scores, findings, weights) are saved to your account. If you allow AI coaching notes, findings and coaching answers are also sent to Anthropic to write them. The privacy policy lists it all.",
   },
   {
     q: "Does it work without internet?",
-    a: "The analysis does — pose detection and every rule run locally. Without a connection you still get your score, your findings, and your priority fix; the written coaching falls back to built-in text instead of being generated.",
+    a: "The analysis does, once you have signed in — pose detection and every rule run locally. Without a connection you still get your score, your findings, and your priority fix; the written coaching falls back to built-in text instead of being generated.",
   },
   {
     q: "Is this medical or injury advice?",
