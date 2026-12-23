@@ -35,10 +35,8 @@ export function Hero() {
             {hero.subhead}
           </p>
 
-          {/* items-stretch, not items-center: the badge is a two-line lockup and
-              the secondary CTA is one line, so centring them left the two
-              sharing no edge. Stretching keeps them the same height even if the
-              badge copy changes from "Coming to the" to "Download on the". */}
+          {/* items-stretch keeps the App Store chip and the secondary CTA the
+              same height, border or not. */}
           <div className="mt-9 flex flex-wrap items-stretch gap-4">
             <AppStoreBadge />
             <a

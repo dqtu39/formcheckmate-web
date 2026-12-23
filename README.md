@@ -19,7 +19,9 @@ npm run dev
 `appStoreUrl` is `null`. While it is null every App Store button renders as a
 non-interactive "Coming to the App Store" chip — the site never emits a dead
 link to a listing that doesn't exist. Paste the real URL in on launch day and
-every button becomes live. Nothing else needs to change.
+every button becomes live. They are plain text buttons: Apple's badge artwork
+may not be redrawn, so to show the badge add the official file in
+`src/components/ui/AppStoreBadge.tsx`.
 
 ### 2. `src/screenshots.ts` is the honesty gate
 
