@@ -7,10 +7,10 @@ import { Reveal } from "./ui/Reveal";
 // The results screen is the shot this section wants, but it needs a completed
 // analysis to exist (see screenshots.ts). Until someone captures one on a real
 // device, fall back to the home screen — also a real capture, never a mockup.
-const heroShot = shot("results.png") ?? shot("home.png");
-const heroAlt = shot("results.png")
-  ? "FormCheckMate results screen showing a form score and the highest-priority fix"
-  : "FormCheckMate home screen asking which lift you're filming, with squat, deadlift and bench press";
+const heroShot = shot("results-depth.png") ?? shot("home.png");
+const heroAlt = shot("results-depth.png")
+  ? "FormCheckMate result counting the squat reps that were deep enough"
+  : "FormCheckMate home screen, ready to check a back squat set for depth";
 
 export function Hero() {
 
@@ -35,10 +35,8 @@ export function Hero() {
             {hero.subhead}
           </p>
 
-          {/* items-stretch, not items-center: the badge is a two-line lockup and
-              the secondary CTA is one line, so centring them left the two
-              sharing no edge. Stretching keeps them the same height even if the
-              badge copy changes from "Coming to the" to "Download on the". */}
+          {/* items-stretch keeps the App Store chip and the secondary CTA the
+              same height, border or not. */}
           <div className="mt-9 flex flex-wrap items-stretch gap-4">
             <AppStoreBadge />
             <a

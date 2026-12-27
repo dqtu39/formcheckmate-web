@@ -3,7 +3,7 @@ import { config } from "@/config";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${config.appName} — barbell form analysis on your iPhone`;
+export const alt = `${config.appName} — squat depth check on your iPhone`;
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -58,12 +58,12 @@ export default function OpengraphImage() {
             flexDirection: "column",
           }}
         >
-          <span>Film one set.</span>
-          <span style={{ color: "#ff6b35" }}>Get one thing to fix.</span>
+          <span>Film your squat.</span>
+          <span style={{ color: "#ff6b35" }}>Check your depth.</span>
         </div>
 
         <div style={{ marginTop: 40, fontSize: 28, color: "rgba(245,245,247,0.62)" }}>
-          On-device form analysis · Squat · Deadlift · Bench
+          Checked on your iPhone · Your video is never uploaded
         </div>
       </div>
     ),

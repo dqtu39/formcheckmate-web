@@ -6,150 +6,139 @@
  *  - No accuracy percentages or detection-rate claims. Nothing has been measured.
  *  - No testimonials, user counts, star ratings, or press logos.
  *  - No "replaces a coach", no injury-prevention or medical promise.
+ *  - Only what the launch build does: back squat depth and a rep count. The
+ *    app's LaunchScope.swift switches off the score, the other lifts and
+ *    checks, set-to-set comparison and AI notes. Add them here when it adds
+ *    them there.
  * Everything below is verifiable from the app's source.
  */
 
 export const hero = {
-  headline: ["Film one set.", "Get one thing to fix."],
+  headline: ["Film your squat.", "Check your depth."],
   subhead:
-    "On-device form analysis for the squat, deadlift, and bench press. FormCheckMate finds the single highest-priority fix in your set — and tells you when it can't be sure.",
+    "Film one back squat set from the side. FormCheckMate counts your reps and shows which ones were deep enough, right on your iPhone. When it can't tell, it says so.",
   secondaryCta: "See how it works",
 };
 
 export const trustStrip = [
-  "Analysis runs on your device",
-  "Your video never leaves your phone",
-  "Squat · Deadlift · Bench press",
+  "Checked on your iPhone",
+  "Your video is never uploaded",
+  "Back squat depth and reps",
 ];
 
 export const loop = {
   eyebrow: "How it works",
-  title: "Record, correct, retry, compare.",
+  title: "Film a set. See every rep.",
   intro:
-    "Most form apps hand you a list of everything that's wrong. That's not how anyone gets better. FormCheckMate runs a loop instead.",
+    "Depth is hard to feel and hard to see from under the bar. A phone at the side of the rack can show you.",
   steps: [
     {
       n: "01",
-      title: "Film a set",
+      title: "Set your phone side-on",
       body:
-        "Prop your phone side-on. The app shows you where to stand and checks your framing before you lift, so you don't find out the angle was wrong after the set.",
+        "Hip height, about 2.5 metres back, directly to your side. The app shows you where it goes before your first set.",
       shot: "placement.png",
-      alt: "Camera placement guide showing where to position the phone for a side-on view",
+      alt: "Camera guide: phone at hip height, about 2.5 metres away, filming a squat from the side",
     },
     {
       n: "02",
-      title: "Get your one thing to fix",
+      title: "See which reps were deep enough",
       body:
-        "Not twelve problems. One correction, ranked by how much it actually matters, with the cue to think about and a drill to try.",
-      shot: "correction.png",
-      alt: "The prioritized correction card showing a single fix with a coaching cue",
+        "Each rep comes back as deep enough, high, or too close to call, judged by where your hip ends up against your knee at the bottom.",
+      shot: "results-depth.png",
+      alt: "Squat depth result counting the reps that were deep enough, too close to call and high",
     },
     {
       n: "03",
-      title: "Retry with the cue",
+      title: "Watch the rep, take one cue",
       body:
-        "The cue stays pinned on screen while you film your next set. No memorising it between sets, no rewatching footage in the rack.",
-      shot: "capture-cue.png",
-      alt: "The capture screen with the coaching cue pinned above the viewfinder",
+        "If a rep was high, you get one cue and one drill to try. Play that rep back in slow motion to see it for yourself.",
+      shot: "correction.png",
+      alt: "The depth correction card with one coaching cue and one drill",
     },
     {
       n: "04",
-      title: "See what actually changed",
+      title: "Keep a record",
       body:
-        "Before and after, matched at the same point in the rep. The verdict comes from the form measurement itself — never from whether the lighting happened to improve.",
-      shot: "compare.png",
-      alt: "Before and after comparison showing matched frames from two attempts",
+        "Add the weight and how hard the set felt, set a weekly goal, and look back at the sets you've filmed.",
+      shot: "history.png",
+      alt: "Training history with a weekly goal and the depth result of each squat set",
     },
   ],
 };
 
 export const lifts = {
   eyebrow: "What it checks",
-  title: "Twelve checks across three lifts.",
+  title: "One lift. One question.",
   intro:
-    "Every check is a biomechanical rule running over the pose data from your video. Each one has a name, a threshold, and a reason — nothing is hidden behind a score.",
+    "FormCheckMate checks back squat depth and counts your reps. It doesn't check anything else yet, and it won't hint that it does. These are the answers a rep can get.",
   groups: [
     {
-      lift: "Back squat",
+      name: "Deep enough",
       tone: "green" as const,
-      checks: [
-        { name: "Depth", desc: "Hip crease relative to the knee at the bottom." },
-        { name: "Forward lean", desc: "Torso angle through the ascent." },
-        { name: "Bar path", desc: "Horizontal drift of the bar over the midfoot." },
-      ],
+      desc: "At the bottom, your hip ended up clearly below your knee.",
     },
     {
-      lift: "Conventional deadlift",
-      tone: "yellow" as const,
-      checks: [
-        { name: "Early hip rise", desc: "Hips shooting up before the bar leaves the floor." },
-        { name: "Setup bar distance", desc: "How far the bar sits from the shins at the start." },
-        { name: "Bar path", desc: "Drift away from the body on the pull." },
-        { name: "Lockout hyperextension", desc: "Leaning back past a neutral finish." },
-      ],
+      name: "Too close to call",
+      tone: "neutral" as const,
+      desc: "Your hip ended up about level with your knee. One camera can't say which side of parallel that is, so the app doesn't guess.",
     },
     {
-      lift: "Bench press",
+      name: "High",
       tone: "orange" as const,
-      checks: [
-        { name: "Elbow flare", desc: "Upper-arm angle relative to the torso." },
-        { name: "Bar path", desc: "The press groove from chest to lockout." },
-        { name: "Touch position", desc: "Where the bar meets the chest each rep." },
-        { name: "Bounce", desc: "Using the ribcage to rebound out of the bottom." },
-        { name: "Feet off floor", desc: "Losing the base of support mid-set." },
-      ],
+      desc: "Your hip stayed clearly above your knee. You get one cue and one drill for it.",
     },
   ],
 };
 
 export const honesty = {
-  eyebrow: "The part nobody else says",
+  eyebrow: "What it won't do",
   title: "It tells you when it can't tell.",
   intro:
-    "A pose model looking at a phone video does not see everything. Most apps paper over that and produce a confident number anyway. This one refuses to.",
+    "A phone video doesn't show everything. When FormCheckMate can't see enough to answer, it says so and tells you how to film the next set.",
   points: [
     {
-      title: "Partial results, not invented ones",
+      title: "No made-up answers",
       body:
-        "If your knees are hidden or the angle is off, the app reports that aspect as not assessed — with the reason and how to fix the setup — instead of guessing at a score.",
-    },
-    {
-      title: "Better lighting is not better form",
-      body:
-        "Improvement is measured from the form itself. A clearer video raises detection confidence, which is reported separately, so a sharper camera never gets counted as progress.",
+        "If your hips or knees are hidden, the set comes back as not checked, with the reason and how to fix it.",
     },
     {
       title: "Side-on, or not at all",
       body:
-        "The analysis is only valid from a fixed side view. If the framing is poor, you're asked to re-record rather than handed a number that doesn't mean anything.",
+        "Depth only shows properly from the side. Clips filmed from the front or at an angle are turned away.",
+    },
+    {
+      title: "You can correct it",
+      body:
+        "If it counted a rep that wasn't one, such as re-racking the bar, delete it from the set.",
     },
   ],
 };
 
 export const privacy = {
   eyebrow: "Privacy",
-  title: "Your video stays on your phone.",
+  title: "Your video is never uploaded.",
   points: [
     {
-      title: "Pose detection is on-device",
+      title: "The check runs on your iPhone",
       body:
-        "Apple's Vision framework extracts the keypoints locally. The video file is never uploaded, to us or to anyone else.",
+        "Apple's Vision framework finds your joints on the phone itself. The video isn't sent to us or to anyone else, and the app never asks for the microphone.",
     },
     {
-      title: "Only findings leave, never footage",
+      title: "Your results are backed up",
       body:
-        "To write the coaching text, the app sends structured findings — the lift, the scores, the names of detected issues. Never the video, never an image.",
+        "You sign in with Apple or Google, and your results, weights and weekly goal are saved to your account. The videos are not.",
     },
     {
-      title: "Delete it whenever",
+      title: "You can delete all of it",
       body:
-        "One tap in Settings removes every session from the device immediately.",
+        "Delete your account in the app to erase what we store, along with that account's sessions and videos on your iPhone.",
     },
   ],
 };
 
 export const pricing = {
-  eyebrow: "Pricing",
+  eyebrow: "Planned pricing",
   title: "Start free. Upgrade if it earns it.",
   free: {
     name: "Free",
@@ -158,53 +147,58 @@ export const pricing = {
     features: [
       "3 analyses per week",
       "7 days of session history",
-      "All three lifts, all twelve checks",
-      "The full record → correct → retry loop",
+      "Squat depth and a rep count for every set you check",
     ],
   },
-  // Mirrors the in-app paywall exactly — verified against the running app.
-  // Do not add a fifth benefit that the app doesn't promise.
+  // Only what the app does today. Free is limited to 3 analyses a week and
+  // 7 days of history (FeatureGate.swift); Pro lifts those two limits.
   pro: {
     name: "Pro",
-    badge: "Most popular",
     features: [
-      "Unlimited form analyses",
-      "Full progress history and trends",
-      "Side-by-side reference comparison",
-      "Personalized coaching after every set",
+      "Unlimited analyses, not 3 a week",
+      "Your whole session history, past the free 7 days",
+      "The same squat depth check as Free",
     ],
   },
   disclosure:
-    "Payment is charged to your Apple ID at confirmation of purchase. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.",
+    "FormCheckMate is not on the App Store yet. Prices are planned and may change. Subscriptions will be charged to your Apple Account and renew automatically unless cancelled at least 24 hours before the end of the current period.",
 };
 
 export const faq = [
   {
+    q: "How does it decide a rep was deep enough?",
+    a: "It follows your body frame by frame and looks at where your hip ends up against your knee at the bottom of each rep. Clearly below is deep enough, clearly above is high, and about level is too close to call.",
+  },
+  {
+    q: "Is it a competition judge?",
+    a: "No. It reads a video from one phone, and it can be wrong. Use it to check your own training, not to settle whether a lift would pass at a meet.",
+  },
+  {
     q: "Why does the camera have to be side-on?",
-    a: "Depth, torso angle, and bar path are only measurable from the side. Testing showed pose detection holds up well from a fixed side view and collapses when the camera moves, so the app enforces the setup that actually works rather than pretending any angle is fine.",
+    a: "Depth only shows properly from the side. Prop the phone at hip height, 2 to 4 metres away, with your whole body in frame.",
+  },
+  {
+    q: "Does it check anything besides squat depth?",
+    a: "It counts your reps. It doesn't check your back, your knees or your bar path, and it doesn't check other lifts.",
   },
   {
     q: "Does this replace a coach?",
-    a: "No. It measures a specific set of things from a video and tells you which one to work on first. A coach sees load management, programming, your history, and everything happening off-camera. FormCheckMate is for the sessions you train alone.",
-  },
-  {
-    q: "Which lifts are supported?",
-    a: "Back squat, conventional deadlift, and flat barbell bench press. Nothing else for now — each lift needs its own rules, and shipping a lift with weak rules would be worse than not shipping it.",
+    a: "No. It answers one question about one lift. A coach sees your whole body, your programme and your history. FormCheckMate is for the sets you do alone.",
   },
   {
     q: "What data leaves my phone?",
-    a: "Structured findings only: the exercise, the scores, and the names of the detected issues, which are used to generate the written coaching. Your video is analyzed on-device and stays there.",
+    a: "Never your video. Your sign-in details, weekly goal and session history (dates, results, weights and effort) are saved to your account. The privacy policy lists it all.",
   },
   {
     q: "Does it work without internet?",
-    a: "The analysis does — pose detection and every rule run locally. Without a connection you still get your score, your findings, and your priority fix; the written coaching falls back to built-in text instead of being generated.",
+    a: "Yes, once you have signed in. The check runs on your iPhone, and your history is backed up the next time you're online.",
   },
   {
     q: "Is this medical or injury advice?",
-    a: "No. It's automated technique feedback for information only, not medical advice, physical therapy, or a substitute for a qualified coach. Train within your limits.",
+    a: "No. It's automated feedback for information only, not medical advice, physical therapy, or a substitute for a qualified coach. Train within your limits.",
   },
 ];
 
 export const footer = {
-  tagline: "Barbell form analysis that admits what it doesn't know.",
+  tagline: "A squat depth check that says when it can't tell.",
 };

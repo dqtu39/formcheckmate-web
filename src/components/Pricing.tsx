@@ -36,11 +36,7 @@ export function Pricing() {
 
         {/* Pro */}
         <Reveal delay={0.08}>
-          <div className="relative flex h-full flex-col rounded-[var(--radius-lg)] border border-accent/40 bg-surface p-8">
-            <span className="absolute -top-3 left-8 rounded-[var(--radius-sm)] bg-accent px-3 py-1 text-xs font-semibold text-white">
-              {pricing.pro.badge}
-            </span>
-
+          <div className="flex h-full flex-col rounded-[var(--radius-lg)] border border-accent/40 bg-surface p-8">
             <h3 className="font-[family-name:var(--font-rounded)] text-xl font-semibold">
               {pricing.pro.name}
             </h3>
