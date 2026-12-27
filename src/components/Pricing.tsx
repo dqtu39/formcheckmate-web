@@ -1,7 +1,5 @@
 import { config } from "@/config";
 import { pricing } from "@/content";
-import { AppStoreBadge } from "./ui/AppStoreBadge";
-import { Reveal } from "./ui/Reveal";
 import { Section, SectionHeader } from "./ui/Section";
 
 export function Pricing() {
@@ -10,85 +8,49 @@ export function Pricing() {
 
   return (
     <Section id="pricing" className="border-t border-line">
-      <SectionHeader
-        eyebrow={pricing.eyebrow}
-        title={pricing.title}
-        align="center"
-      />
+      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <SectionHeader title={pricing.title} intro={pricing.intro} />
 
-      <div className="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
-        {/* Free */}
-        <Reveal>
-          <div className="flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface p-8">
-            <h3 className="font-[family-name:var(--font-rounded)] text-xl font-semibold">
-              {pricing.free.name}
-            </h3>
-            <p className="mt-4 font-[family-name:var(--font-mono)] text-4xl font-bold">
-              {pricing.free.price}
-            </p>
-            <ul className="mt-8 space-y-3">
-              {pricing.free.features.map((f) => (
-                <Feature key={f} label={f} />
+        <div>
+          <table className="w-full table-fixed border-collapse text-left">
+            <caption className="sr-only">What Free and Pro include</caption>
+            <thead>
+              <tr className="align-top">
+                <td className="w-[34%] pb-6" />
+                <th scope="col" className="pr-3 pb-6 font-normal">
+                  <span className="block text-xl font-bold">Free</span>
+                  <span className="mt-1 block text-ink-2">$0</span>
+                </th>
+                <th scope="col" className="pb-6 font-normal">
+                  <span className="block text-xl font-bold">Pro</span>
+                  <span className="mt-1 block text-ink-2">
+                    {annual} a {annualPeriod}
+                    <br />
+                    after {annualTrialDays} free days
+                  </span>
+                  <span className="mt-1 block text-ink-2">
+                    or {weekly} a {weeklyPeriod}
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {pricing.rows.map((row) => (
+                <tr key={row.label} className="border-t border-line align-top">
+                  <th scope="row" className="py-4 pr-3 font-normal text-ink-2">
+                    {row.label}
+                  </th>
+                  <td className="py-4 pr-3 font-semibold">{row.free}</td>
+                  <td className="py-4 font-semibold">{row.pro}</td>
+                </tr>
               ))}
-            </ul>
-          </div>
-        </Reveal>
-
-        {/* Pro */}
-        <Reveal delay={0.08}>
-          <div className="flex h-full flex-col rounded-[var(--radius-lg)] border border-accent/40 bg-surface p-8">
-            <h3 className="font-[family-name:var(--font-rounded)] text-xl font-semibold">
-              {pricing.pro.name}
-            </h3>
-
-            <p className="mt-4 flex items-baseline gap-2">
-              <span className="font-[family-name:var(--font-mono)] text-4xl font-bold">
-                {annual}
-              </span>
-              <span className="text-ink-2">/ {annualPeriod}</span>
-            </p>
-            <p className="mt-2 text-sm text-accent">
-              {annualTrialDays}-day free trial
-            </p>
-            <p className="mt-1 text-sm text-ink-3">
-              or {weekly} / {weeklyPeriod}
-            </p>
-
-            <ul className="mt-8 space-y-3">
-              {pricing.pro.features.map((f) => (
-                <Feature key={f} label={f} accent />
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
-
-      <div className="mx-auto mt-10 flex max-w-4xl flex-col items-center gap-6">
-        <AppStoreBadge />
-        <p className="max-w-2xl text-center text-xs leading-relaxed text-ink-3">
-          {pricing.disclosure}
-        </p>
+            </tbody>
+          </table>
+          <p className="mt-6 text-sm leading-relaxed text-ink-3 text-pretty">
+            {pricing.disclosure}
+          </p>
+        </div>
       </div>
     </Section>
-  );
-}
-
-function Feature({ label, accent = false }: { label: string; accent?: boolean }) {
-  return (
-    <li className="flex items-start gap-3">
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden
-        className={`mt-0.5 h-5 w-5 shrink-0 ${accent ? "text-accent" : "text-ink-3"}`}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M4 12.5 9.5 18 20 6.5" />
-      </svg>
-      <span className="text-ink-2">{label}</span>
-    </li>
   );
 }

@@ -16,86 +16,79 @@
 export const hero = {
   headline: ["Film your squat.", "Check your depth."],
   subhead:
-    "Film one back squat set from the side. FormCheckMate counts your reps and shows which ones were deep enough, right on your iPhone. When it can't tell, it says so.",
-  secondaryCta: "See how it works",
+    "Film one back squat set from the side. FormCheckMate counts your reps and shows which ones were deep enough, right on your iPhone. When it can’t tell, it says so.",
+  cta: "See how it works",
 };
 
-export const trustStrip = [
-  "Checked on your iPhone",
-  "Your video is never uploaded",
-  "Back squat depth and reps",
-];
+/** The drawing in the hero. It explains the question; it isn’t a result. */
+export const depthCheck = {
+  label: "Lower the squat",
+  note: "A drawing to show the idea. The app reads your own video.",
+  answers: {
+    high: { name: "High", reason: "The hip stayed clearly above the knee." },
+    close: {
+      name: "Too close to call",
+      reason: "The hip is about level with the knee, so the app doesn’t guess.",
+    },
+    deep: { name: "Deep enough", reason: "The hip ended up clearly below the knee." },
+  },
+};
 
-export const loop = {
-  eyebrow: "How it works",
-  title: "Film a set. See every rep.",
+export const answers = {
+  title: "One lift. One question.",
   intro:
-    "Depth is hard to feel and hard to see from under the bar. A phone at the side of the rack can show you.",
-  steps: [
+    "Was that rep deep enough? FormCheckMate checks back squat depth and counts your reps, and nothing else yet. Every rep gets one of three answers.",
+  items: [
     {
-      n: "01",
-      title: "Set your phone side-on",
-      body:
-        "Hip height, about 2.5 metres back, directly to your side. The app shows you where it goes before your first set.",
-      shot: "placement.png",
-      alt: "Camera guide: phone at hip height, about 2.5 metres away, filming a squat from the side",
+      verdict: "high" as const,
+      name: "High",
+      desc: "Your hip stayed clearly above your knee. You get one cue and one drill for it.",
     },
     {
-      n: "02",
-      title: "See which reps were deep enough",
-      body:
-        "Each rep comes back as deep enough, high, or too close to call, judged by where your hip ends up against your knee at the bottom.",
-      shot: "results-depth.png",
-      alt: "Squat depth result counting the reps that were deep enough, too close to call and high",
+      verdict: "close" as const,
+      name: "Too close to call",
+      desc: "Your hip ended up about level with your knee. One camera can’t say which side of parallel that is.",
     },
     {
-      n: "03",
-      title: "Watch the rep, take one cue",
-      body:
-        "If a rep was high, you get one cue and one drill to try. Play that rep back in slow motion to see it for yourself.",
-      shot: "correction.png",
-      alt: "The depth correction card with one coaching cue and one drill",
-    },
-    {
-      n: "04",
-      title: "Keep a record",
-      body:
-        "Add the weight and how hard the set felt, set a weekly goal, and look back at the sets you've filmed.",
-      shot: "history.png",
-      alt: "Training history with a weekly goal and the depth result of each squat set",
+      verdict: "deep" as const,
+      name: "Deep enough",
+      desc: "At the bottom, your hip ended up clearly below your knee.",
     },
   ],
 };
 
-export const lifts = {
-  eyebrow: "What it checks",
-  title: "One lift. One question.",
+export const loop = {
+  title: "Film a set. See every rep.",
   intro:
-    "FormCheckMate checks back squat depth and counts your reps. It doesn't check anything else yet, and it won't hint that it does. These are the answers a rep can get.",
-  groups: [
+    "Depth is hard to feel and hard to see from under the bar. A phone at the side of the rack can show you.",
+  shot: {
+    name: "placement" as const,
+    alt: "The app’s camera guide: phone at hip height, about 2.5 metres away, filming a squat from the side",
+  },
+  steps: [
     {
-      name: "Deep enough",
-      tone: "green" as const,
-      desc: "At the bottom, your hip ended up clearly below your knee.",
+      title: "Set your phone side-on",
+      body: "Hip height, about 2.5 metres back, directly to your side. The app shows you where it goes before your first set.",
     },
     {
-      name: "Too close to call",
-      tone: "neutral" as const,
-      desc: "Your hip ended up about level with your knee. One camera can't say which side of parallel that is, so the app doesn't guess.",
+      title: "See which reps were deep enough",
+      body: "Each rep is judged by where your hip ends up against your knee at the bottom.",
     },
     {
-      name: "High",
-      tone: "orange" as const,
-      desc: "Your hip stayed clearly above your knee. You get one cue and one drill for it.",
+      title: "Watch the rep, take one cue",
+      body: "If a rep was high, you get one cue and one drill to try. Play that rep back in slow motion to see it for yourself.",
+    },
+    {
+      title: "Keep a record",
+      body: "Add the weight and how hard the set felt, set a weekly goal, and look back at the sets you’ve filmed.",
     },
   ],
 };
 
 export const honesty = {
-  eyebrow: "What it won't do",
-  title: "It tells you when it can't tell.",
+  title: "It tells you when it can’t tell.",
   intro:
-    "A phone video doesn't show everything. When FormCheckMate can't see enough to answer, it says so and tells you how to film the next set.",
+    "A phone video doesn’t show everything. When FormCheckMate can’t see enough to answer, it says so and tells you how to film the next set.",
   points: [
     {
       title: "No made-up answers",
@@ -110,19 +103,18 @@ export const honesty = {
     {
       title: "You can correct it",
       body:
-        "If it counted a rep that wasn't one, such as re-racking the bar, delete it from the set.",
+        "If it counted a rep that wasn’t one, such as re-racking the bar, delete it from the set.",
     },
   ],
 };
 
 export const privacy = {
-  eyebrow: "Privacy",
   title: "Your video is never uploaded.",
   points: [
     {
       title: "The check runs on your iPhone",
       body:
-        "Apple's Vision framework finds your joints on the phone itself. The video isn't sent to us or to anyone else, and the app never asks for the microphone.",
+        "Apple’s Vision framework finds your joints on the phone itself. The video isn’t sent to us or to anyone else, and the app never asks for the microphone.",
     },
     {
       title: "Your results are backed up",
@@ -132,34 +124,22 @@ export const privacy = {
     {
       title: "You can delete all of it",
       body:
-        "Delete your account in the app to erase what we store, along with that account's sessions and videos on your iPhone.",
+        "Delete your account in the app to erase what we store, along with that account’s sessions and videos on your iPhone.",
     },
   ],
 };
 
+// Only what the app does today. Free is limited to 3 analyses a week and
+// 7 days of history (FeatureGate.swift); Pro lifts those two limits.
 export const pricing = {
-  eyebrow: "Planned pricing",
-  title: "Start free. Upgrade if it earns it.",
-  free: {
-    name: "Free",
-    price: "$0",
-    period: "",
-    features: [
-      "3 analyses per week",
-      "7 days of session history",
-      "Squat depth and a rep count for every set you check",
-    ],
-  },
-  // Only what the app does today. Free is limited to 3 analyses a week and
-  // 7 days of history (FeatureGate.swift); Pro lifts those two limits.
-  pro: {
-    name: "Pro",
-    features: [
-      "Unlimited analyses, not 3 a week",
-      "Your whole session history, past the free 7 days",
-      "The same squat depth check as Free",
-    ],
-  },
+  title: "Start free. Pro lifts two limits.",
+  intro:
+    "The depth check is the same in both. Pay only if you want to check more sets or look further back.",
+  rows: [
+    { label: "Sets you can check", free: "3 a week", pro: "Unlimited" },
+    { label: "Session history", free: "Last 7 days", pro: "All of it" },
+    { label: "Depth check and rep count", free: "Yes", pro: "Yes" },
+  ],
   disclosure:
     "FormCheckMate is not on the App Store yet. Prices are planned and may change. Subscriptions will be charged to your Apple Account and renew automatically unless cancelled at least 24 hours before the end of the current period.",
 };
@@ -179,7 +159,7 @@ export const faq = [
   },
   {
     q: "Does it check anything besides squat depth?",
-    a: "It counts your reps. It doesn't check your back, your knees or your bar path, and it doesn't check other lifts.",
+    a: "It counts your reps. It doesn’t check your back, your knees or your bar path, and it doesn’t check other lifts.",
   },
   {
     q: "Does this replace a coach?",
@@ -191,14 +171,23 @@ export const faq = [
   },
   {
     q: "Does it work without internet?",
-    a: "Yes, once you have signed in. The check runs on your iPhone, and your history is backed up the next time you're online.",
+    a: "Yes, once you have signed in. The check runs on your iPhone, and your history is backed up the next time you’re online.",
   },
   {
     q: "Is this medical or injury advice?",
-    a: "No. It's automated feedback for information only, not medical advice, physical therapy, or a substitute for a qualified coach. Train within your limits.",
+    a: "No. It’s automated feedback for information only, not medical advice, physical therapy, or a substitute for a qualified coach. Train within your limits.",
   },
 ];
 
+export const closing = {
+  title: "For the sets you do alone.",
+  body: "Free to start, with 3 checks a week. All you need is an iPhone and something to prop it on.",
+  shot: {
+    name: "home" as const,
+    alt: "The app’s home screen, ready to check a back squat set",
+  },
+};
+
 export const footer = {
-  tagline: "A squat depth check that says when it can't tell.",
+  disclaimer: "Not medical advice. Automated feedback for information only.",
 };

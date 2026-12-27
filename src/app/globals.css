@@ -1,71 +1,165 @@
 @import "tailwindcss";
 
 /*
- * Design tokens ported from the iOS app's DESIGN_SYSTEM.md.
- * The site is dark-only by design: the app's semantic color system exists to
- * serve iOS light/dark mode, which has no equivalent obligation on the web.
+ * Colours follow the iOS app: system surfaces, coral for the lifter and the
+ * brand, and one colour per answer. Light values here, dark values below;
+ * the site follows the visitor's setting and has no switch of its own.
+ * Contrast is noted against the harder of the two surfaces.
+ *
+ * `static` keeps every token in the stylesheet: the drawings read them by name.
  */
-@theme {
-  /* Accent — the app's primary brand color */
-  --color-accent: #ff6b35;
-  --color-accent-dim: rgba(255, 107, 53, 0.15);
-  --color-accent-glow: rgba(255, 107, 53, 0.35);
+@theme static {
+  --color-bg: #ffffff;
+  --color-surface: #f2f2f7;
+  --color-line: rgba(60, 60, 67, 0.2);
+  --color-line-strong: rgba(60, 60, 67, 0.4);
 
-  /* The app's result colours, reused here for the three depth answers */
-  --color-score-green: #4caf50;
-  --color-score-yellow: #ffc107;
-  --color-score-orange: #ff9800;
-  --color-score-red: #f44336;
+  --color-ink: #111113;
+  --color-ink-2: #515156; /* 7.0:1 */
+  --color-ink-3: #636368; /* 5.3:1 */
 
-  /* Surfaces */
-  --color-bg: #0a0a0b;
-  --color-surface: #141416;
-  --color-surface-2: #1c1c1f;
-  --color-line: rgba(255, 255, 255, 0.08);
+  --color-accent: #f0532e; /* drawings only, never text */
+  --color-accent-text: #c2410c; /* 4.6:1 */
+  --color-plate: #77777d;
 
-  /* Text */
-  --color-ink: #f5f5f7;
-  --color-ink-2: rgba(245, 245, 247, 0.62);
-  --color-ink-3: rgba(245, 245, 247, 0.38);
+  /* The three answers. Each is always shown with its mark and its name. */
+  --color-deep: #1b7332;
+  --color-close: #636368;
+  --color-high: #a84300;
+  --color-on-verdict: #ffffff;
 
-  /* Typography — the system stack renders as SF Pro on Apple devices, which is
-     the exact typeface used in the app. The app forbids custom fonts. */
+  /* The system stack is SF Pro on Apple devices, the app's own typeface. */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
 
-  /* Radii — matches Radius.sm/md/lg/xl */
-  --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-xl: 28px;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #000000;
+    --color-surface: #1c1c1e;
+    --color-line: rgba(235, 235, 245, 0.18);
+    --color-line-strong: rgba(235, 235, 245, 0.36);
+
+    --color-ink: #f5f5f7;
+    --color-ink-2: #b4b4ba;
+    --color-ink-3: #9a9aa0;
+
+    --color-accent: #ff7e5e;
+    --color-accent-text: #ff7e5e;
+    --color-plate: #8e8e93;
+
+    --color-deep: #30d158;
+    --color-close: #a5a5ab;
+    --color-high: #ff9f0a;
+    --color-on-verdict: #000000;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-line: var(--color-ink-3);
+    --color-line-strong: var(--color-ink-2);
+    --color-ink-2: var(--color-ink);
+  }
+}
+
 html {
+  color-scheme: light dark;
   scroll-behavior: smooth;
-  /* Sticky-nav clearance for anchor jumps */
-  scroll-padding-top: 88px;
+  /* Fixed-header clearance for anchor jumps */
+  scroll-padding-top: 64px;
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Visible focus ring on every interactive element, per the app's a11y rules */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--color-accent-text);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
-::selection {
-  background: var(--color-accent);
-  color: #fff;
+@layer components {
+  .button {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    border-radius: var(--radius-md);
+    background: var(--color-ink);
+    padding: 0 1.5rem;
+    color: var(--color-bg);
+    font-weight: 600;
+    transition: opacity 0.15s;
+  }
+  .button:hover {
+    opacity: 0.85;
+  }
+  .button-small {
+    min-height: 44px;
+    padding: 0 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 4px;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* 44px tall so the whole row can be dragged, with a 28px thumb. */
+  .depth-slider {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin: 0.25rem 0;
+    appearance: none;
+    background: transparent;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .depth-slider:active {
+    cursor: grabbing;
+  }
+  .depth-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-line-strong);
+  }
+  .depth-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-line-strong);
+  }
+  .depth-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -11px;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+  .depth-slider::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

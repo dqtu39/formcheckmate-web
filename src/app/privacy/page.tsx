@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How FormCheckMate handles your data. Videos are analyzed on-device and never uploaded.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function Privacy() {
