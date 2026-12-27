@@ -1,31 +1,22 @@
-import Link from "next/link";
 import type { LegalDoc } from "@/legal";
 import { Footer } from "./Footer";
-import { Wordmark } from "./ui/Wordmark";
+import { Nav } from "./Nav";
 
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
     <>
-      <header className="border-b border-line px-5 py-5 sm:px-8">
-        <div className="mx-auto w-full max-w-3xl">
-          <Wordmark />
-        </div>
-      </header>
-
-      <main className="px-5 py-16 sm:px-8 sm:py-20">
-        <article className="mx-auto w-full max-w-3xl">
-          <h1 className="font-[family-name:var(--font-rounded)] text-4xl font-bold tracking-tight">
+      <Nav />
+      <main id="main" className="px-5 pt-28 pb-20 sm:px-8 sm:pt-36">
+        <article className="mx-auto w-full max-w-2xl">
+          <h1 className="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
             {doc.title}
           </h1>
+          <p className="mt-3 text-ink-3">Last updated {doc.updated}</p>
 
-          <p className="mt-3 text-sm text-ink-3">Last updated {doc.updated}</p>
-
-          <div className="mt-10 space-y-10">
+          <div className="mt-12 space-y-11">
             {doc.sections.map((section) => (
               <section key={section.heading}>
-                <h2 className="font-[family-name:var(--font-rounded)] text-xl font-semibold">
-                  {section.heading}
-                </h2>
+                <h2 className="text-xl font-bold tracking-tight">{section.heading}</h2>
                 {section.body.map((paragraph) => (
                   <p
                     key={paragraph}
@@ -37,16 +28,8 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               </section>
             ))}
           </div>
-
-          <Link
-            href="/"
-            className="mt-14 inline-block text-sm text-accent transition-opacity hover:opacity-80"
-          >
-            ← Back to FormCheckMate
-          </Link>
         </article>
       </main>
-
       <Footer />
     </>
   );

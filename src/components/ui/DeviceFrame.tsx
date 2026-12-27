@@ -1,37 +1,32 @@
 import Image from "next/image";
-import { SHOT_HEIGHT, SHOT_WIDTH } from "@/screenshots";
+import { SHOT_HEIGHT, SHOT_WIDTH, type Shot, shotSrc } from "@/screenshots";
 
-/**
- * iPhone bezel around a real screenshot. Renders nothing when `src` is null —
- * see screenshots.ts for why that matters.
- */
+/** iPhone bezel around a real screenshot, in the visitor's light or dark mode. */
 export function DeviceFrame({
-  src,
+  shot,
   alt,
-  priority = false,
   className = "",
 }: {
-  src: string | null;
+  shot: Shot;
   alt: string;
-  priority?: boolean;
   className?: string;
 }) {
-  if (!src) return null;
-
   return (
     <div
-      className={`relative rounded-[44px] border border-white/12 bg-[#1a1a1d] p-2.5 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] ${className}`}
+      className={`relative rounded-[46px] bg-[#1a1a1d] p-2.5 ring-1 ring-line-strong ${className}`}
     >
-      <div className="relative overflow-hidden rounded-[34px] bg-black">
-        <Image
-          src={src}
-          alt={alt}
-          width={SHOT_WIDTH}
-          height={SHOT_HEIGHT}
-          priority={priority}
-          sizes="(max-width: 640px) 70vw, 320px"
-          className="block h-auto w-full"
-        />
+      <div className="relative overflow-hidden rounded-[36px]">
+        {(["light", "dark"] as const).map((mode) => (
+          <Image
+            key={mode}
+            src={shotSrc(shot, mode)}
+            alt={alt}
+            width={SHOT_WIDTH}
+            height={SHOT_HEIGHT}
+            sizes="340px"
+            className={`h-auto w-full ${mode === "light" ? "block dark:hidden" : "hidden dark:block"}`}
+          />
+        ))}
         {/* Dynamic Island */}
         <div
           aria-hidden

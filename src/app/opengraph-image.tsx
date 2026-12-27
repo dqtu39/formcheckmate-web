@@ -1,9 +1,17 @@
 import { ImageResponse } from "next/og";
 import { config } from "@/config";
+import { EXAMPLE_DEPTH, FLOOR, squatPose } from "@/lib/squat";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${config.appName} — squat depth check on your iPhone`;
+export const alt = `${config.appName}: squat depth check on your iPhone`;
+
+// The hero drawing again, with its light-mode colours written out: this image
+// is rendered without the stylesheet, so it can't use the tokens or SquatFigure.
+const p = squatPose(EXAMPLE_DEPTH.deep);
+const coral = "#f0532e";
+const green = "#1b7332";
+const plate = "#77777d";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -13,57 +21,78 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          background: "#0a0a0b",
-          padding: "80px",
+          alignItems: "center",
+          justifyContent: "space-between",
+          background: "#ffffff",
+          color: "#111113",
+          padding: "0 64px 0 72px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          {/* The app mark, drawn rather than typed — a glyph here forces a
-              dynamic font fetch that fails during the build. Geometry is kept
-              in sync with components/ui/Logo.tsx by hand; Satori can't take a
-              className, so it can't reuse that component directly. */}
-          <svg width="64" height="64" viewBox="0 0 1024 1024">
-            <rect width="1024" height="1024" rx="225" fill="#231a18" />
-            <g fill="#f2f2f5">
-              <rect x="145" y="429" width="735" height="37" rx="18.5" />
-              <rect x="265" y="327" width="52" height="237" rx="26" />
-              <rect x="707" y="327" width="52" height="237" rx="26" />
-              <rect x="170" y="277" width="67" height="337" rx="33.5" />
-              <rect x="787" y="277" width="67" height="337" rx="33.5" />
-            </g>
-            <path
-              d="M255 745C360 690 450 630 535 622C625 616 705 670 768 726L812 618"
-              fill="none"
-              stroke="#ff6b35"
-              strokeWidth="40"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <div style={{ fontSize: 34, color: "#f5f5f7", fontWeight: 600 }}>
-            {config.appName}
+        <div style={{ display: "flex", flexDirection: "column", width: 600 }}>
+          <div style={{ fontSize: 34, fontWeight: 600 }}>{config.appName}</div>
+          <div
+            style={{
+              marginTop: 32,
+              fontSize: 72,
+              lineHeight: 1.08,
+              letterSpacing: "-0.03em",
+              fontWeight: 700,
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <span>Film your squat.</span>
+            <span style={{ color: "#c2410c" }}>Check your depth.</span>
+          </div>
+          <div style={{ marginTop: 32, fontSize: 28, color: "#515156" }}>
+            Your video is never uploaded.
           </div>
         </div>
 
         <div
           style={{
-            marginTop: 48,
-            fontSize: 78,
-            lineHeight: 1.1,
-            color: "#f5f5f7",
-            fontWeight: 700,
             display: "flex",
-            flexDirection: "column",
+            background: "#f2f2f7",
+            borderRadius: 36,
+            padding: 24,
           }}
         >
-          <span>Film your squat.</span>
-          <span style={{ color: "#ff6b35" }}>Check your depth.</span>
-        </div>
-
-        <div style={{ marginTop: 40, fontSize: 28, color: "rgba(245,245,247,0.62)" }}>
-          Checked on your iPhone · Your video is never uploaded
+          <svg
+            width="400"
+            height="387"
+            viewBox="56 40 368 356"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d={`M70 ${FLOOR}H410`} stroke="#aeaeb2" strokeWidth="2" />
+            <circle cx={p.bar.x} cy={p.bar.y} r="46" stroke={plate} strokeWidth="11" />
+            <path
+              d={`M${p.toe.x} ${p.toe.y}L${p.ankle.x - 6} ${p.toe.y - 2}L${p.knee.x} ${p.knee.y}L${p.hip.x} ${p.hip.y}L${p.shoulder.x} ${p.shoulder.y}`}
+              stroke={coral}
+              strokeWidth="21"
+            />
+            <circle cx={p.head.x} cy={p.head.y} r="21" fill={coral} />
+            <path
+              d={`M70 ${p.knee.y}H410`}
+              stroke="#111113"
+              strokeWidth="2.5"
+              strokeDasharray="1 8"
+            />
+            <path
+              d={`M${p.hip.x} ${p.hip.y}V${p.knee.y}`}
+              stroke={green}
+              strokeWidth="5"
+            />
+            <circle
+              cx={p.hip.x}
+              cy={p.hip.y}
+              r="11"
+              fill="#ffffff"
+              stroke={green}
+              strokeWidth="6"
+            />
+          </svg>
         </div>
       </div>
     ),
