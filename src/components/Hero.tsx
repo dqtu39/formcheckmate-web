@@ -7,10 +7,10 @@ import { Reveal } from "./ui/Reveal";
 // The results screen is the shot this section wants, but it needs a completed
 // analysis to exist (see screenshots.ts). Until someone captures one on a real
 // device, fall back to the home screen — also a real capture, never a mockup.
-const heroShot = shot("results.png") ?? shot("home.png");
-const heroAlt = shot("results.png")
-  ? "FormCheckMate results screen showing a form score and the highest-priority fix"
-  : "FormCheckMate home screen asking which lift you're filming, with squat, deadlift and bench press";
+const heroShot = shot("results-depth.png") ?? shot("home.png");
+const heroAlt = shot("results-depth.png")
+  ? "FormCheckMate result counting the squat reps that were deep enough"
+  : "FormCheckMate home screen, ready to check a back squat set for depth";
 
 export function Hero() {
 

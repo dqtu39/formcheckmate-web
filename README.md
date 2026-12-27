@@ -1,6 +1,6 @@
 # formcheckmate-web
 
-Marketing site for **FormCheckMate**, the iOS barbell form-analysis app. Next.js
+Marketing site for **FormCheckMate**, the iOS app that checks squat depth from a video. Next.js
 15 App Router, TypeScript, Tailwind v4. Every route is statically generated.
 
 Design spec: `FormCoach/docs/superpowers/specs/2026-08-01-formcheckmate-web-landing-design.md`
@@ -32,12 +32,16 @@ frame rather than a mockup pretending to be a screenshot.
 
 Captured so far: `home.png`, `placement.png`.
 
-Still missing — `results.png`, `correction.png`, `capture-cue.png`,
-`compare.png`. All four require a completed analysis, which requires real
-side-on barbell footage. The Simulator has no camera and its photo library is
-empty, so they cannot be captured there. Record a set on a real device, take
-the screenshots, drop them in `public/screenshots/`, add the filenames to the
-set. The layout picks them up with no other change.
+Still missing: `results-depth.png`, `correction.png` and `history.png`. The
+first two need a completed analysis, which needs real side-on squat footage; the
+Simulator has no camera, and the app's debug gallery shows made-up numbers.
+`history.png` needs a real history. Film sets on a real device, take the
+screenshots, drop them in `public/screenshots/`, add the filenames to the set.
+The layout picks them up with no other change.
+
+The copy follows the app's launch scope (`LaunchScope.swift`): back squat depth
+and a rep count, no score, no other lifts, no AI notes. When the app switches one
+of those on, update `src/content.ts` and `src/legal.ts` with it.
 
 To capture from a booted Simulator:
 

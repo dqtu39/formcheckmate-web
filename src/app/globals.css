@@ -11,7 +11,7 @@
   --color-accent-dim: rgba(255, 107, 53, 0.15);
   --color-accent-glow: rgba(255, 107, 53, 0.35);
 
-  /* Score scale, reused here for per-lift fault chips */
+  /* The app's result colours, reused here for the three depth answers */
   --color-score-green: #4caf50;
   --color-score-yellow: #ffc107;
   --color-score-orange: #ff9800;

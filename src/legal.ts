@@ -2,9 +2,9 @@
  * Privacy policy and terms.
  *
  * NEEDS THE OWNER'S REVIEW before these URLs go into App Store Connect. The
- * text was written from the app's source (FormCheckMate, master f270127), not
- * by a lawyer. It does not name the operator, a minimum age, a legal basis or a
- * governing law: those are the owner's to decide.
+ * text was written from the app's source (FormCheckMate, branch claude/fcm-next,
+ * 27 December 2026), not by a lawyer. It does not name the operator, a minimum
+ * age, a legal basis or a governing law: those are the owner's to decide.
  *
  * Every statement describes something the app's code does. When the app's data
  * handling changes, change this file with it, and keep it in step with
@@ -20,7 +20,7 @@ export type LegalDoc = {
   sections: { heading: string; body: string[] }[];
 };
 
-const UPDATED = "23 December 2026";
+const UPDATED = "27 December 2026";
 
 const contact = config.supportEmail
   ? `For any of this, email ${config.supportEmail}.`
@@ -39,8 +39,8 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "Your videos",
       body: [
-        "Your videos are analyzed and stored on your iPhone. FormCheckMate never uploads them. Recordings made in the app include sound, and videos you choose from your photo library are copied into the app.",
-        "Like other app data, they can be included in your iPhone's own backups, such as iCloud Backup or a backup to a computer.",
+        "Your videos are analyzed and stored on your iPhone. FormCheckMate never uploads them. The app does not use the microphone, so sets you film in it have no sound. Videos you choose from your photo library are copied into the app as they are, including any sound.",
+        "The app leaves its copies of your videos out of your iPhone's backups, so they do not move with you to a new phone. Your sessions and settings can be included in those backups.",
         "The app does not collect your location or read Apple Health.",
       ],
     },
@@ -53,35 +53,39 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "What is saved to your account",
       body: [
-        "Your coaching answers: main lift, experience, goal, weekly goal, and any aches or concerns you told us about, such as knee or lower-back pain. That is information about your health, and you can leave it out. These answers are saved when you change them.",
-        "Your session history: lift, date, rep count, scores, findings, what could not be assessed, coaching notes, and weight and effort (RPE) if you log them. It is backed up when you open the app.",
+        "Your weekly goal. The app does not currently ask about your experience, your goals or any aches. If you answered those questions in an earlier test version, the answers are saved too, and any aches you reported are information about your health.",
+        "Your session history: lift, date, rep count, results and findings, what could not be checked, the app's notes on the set, a form score the app works out but does not currently show, and weight and effort (RPE) if you log them. It is backed up when you open the app.",
         "If you tell us a finding was right or wrong: that report, with any reason or comment you add.",
-        "For each AI coaching request: the lift, the time, and the size and cost of the request.",
         "If you subscribe: the product, its status and expiry date, and the purchase event we receive about it.",
       ],
     },
     {
       heading: "AI coaching notes",
       body: [
-        "The app asks first. If you allow AI coaching notes, it sends the following through our server to Anthropic, which provides the Claude AI model that writes them: the lift, rep count, scores and measured findings; what could not be assessed; your experience level, goal and any aches you reported; how many sessions you have done and the last session's main issue; and the weight and effort for the set, with how your form has compared at light and heavy loads.",
+        "AI coaching notes are switched off in the current version of the app: the notes on each set are written on your iPhone, and nothing is sent to Anthropic. If we turn them on, they will work as described here.",
+        "The app will ask first. If you allow AI coaching notes, it sends the following through our server to Anthropic, which provides the Claude AI model that writes them: the lift, rep count, scores and measured findings; what could not be assessed; your experience level, goal and any aches you reported; how many sessions you have done and the last session's main issue; and the weight and effort for the set, with how your form has compared at light and heavy loads.",
         "Your video is never sent. Your name, email address and account ID are not part of what we send to Anthropic.",
-        "If you say no, the notes are written on your iPhone and nothing goes to Anthropic. You can change this in Settings → Data.",
+        "Each request is recorded in your account: the lift, the time, and the size and cost of the request. There are daily and weekly limits on every plan.",
+        "If you say no, the notes are written on your iPhone and nothing goes to Anthropic. You will be able to change this in Settings → Data.",
       ],
     },
     {
       heading: "Companies that handle data for us",
       body: [
         "Supabase: sign-in, database and server functions.",
-        "Anthropic: writes the AI coaching notes, only if you allow it.",
+        "Anthropic: would write the AI coaching notes, only if they are switched on and you allow it.",
         "RevenueCat: keeps track of subscriptions. It receives your account ID, purchase details and technical details such as your app and iOS version.",
         "Apple: Sign in with Apple and payments. Google: Google sign-in.",
+        "PostHog: usage data, only if you turn it on.",
         "Vercel: hosts this website.",
       ],
     },
     {
-      heading: "Ads and tracking",
+      heading: "Ads, tracking and usage data",
       body: [
-        "The app has no advertising and no analytics or tracking tools.",
+        "The app has no advertising and does not track you across other apps or websites.",
+        "Usage data, such as which screens and features are used, is off unless you turn on Share anonymous usage data in Settings → Data. That switch only appears in versions of the app that can send it. It never includes video, your name or your email address.",
+        "Crash and performance reports that iOS gives the app stay on your iPhone. The app keeps the latest 30 and sends them nowhere.",
         "This website has no advertising, analytics or cookies. Our host keeps standard server logs, such as IP address and the page requested.",
       ],
     },
@@ -94,9 +98,9 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "Export and deletion",
       body: [
-        "Settings → Data → Export my data makes a file of the sessions and coaching answers on your iPhone.",
+        "Settings → Data → Export my data makes a file of the sessions and answers on your iPhone.",
         "Settings → Data → Delete all sessions removes your sessions and videos from your iPhone. At the next sync, the copies in your account are marked as deleted so they do not come back. They are not erased from our database until you delete your account.",
-        "Delete account, on the You tab, erases your account and the data saved with it from our database. It does not erase what is on your iPhone, it does not cancel a subscription, and it does not erase the purchase records that Apple and RevenueCat keep.",
+        "Delete account, on the You tab, erases your account and the data saved with it from our database. It also erases that account's sessions, videos and answers from the iPhone you delete it on. It does not cancel a subscription, and Apple and RevenueCat may keep purchase records.",
       ],
     },
     {
@@ -122,7 +126,7 @@ export const termsOfService: LegalDoc = {
     {
       heading: "Not medical advice",
       body: [
-        "FormCheckMate provides automated exercise form analysis for information only. It is not medical advice, physical therapy, or a substitute for a qualified coach. It can be wrong. Always use appropriate safety equipment, train within your limits, and see a doctor if something hurts.",
+        "FormCheckMate provides an automated check of squat depth and a rep count, for information only. It is not medical advice, physical therapy, or a substitute for a qualified coach. It can be wrong. Always use appropriate safety equipment, train within your limits, and see a doctor if something hurts.",
       ],
     },
     {

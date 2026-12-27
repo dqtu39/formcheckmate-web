@@ -35,7 +35,7 @@ export function Footer() {
       <div className="mx-auto mt-12 w-full max-w-6xl border-t border-line pt-6">
         <p className="text-xs text-ink-3">
           © {new Date().getFullYear()} {config.appName}. Not medical advice.
-          Automated technique feedback for information only.
+          Automated feedback for information only.
         </p>
       </div>
     </footer>

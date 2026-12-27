@@ -5,7 +5,7 @@ import { termsOfService } from "@/legal";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Terms for using FormCheckMate. Automated technique feedback for information only, not medical advice.",
+    "Terms for using FormCheckMate. Automated feedback for information only, not medical advice.",
 };
 
 export default function Terms() {
