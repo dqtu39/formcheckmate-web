@@ -1,6 +1,6 @@
 # formcheckmate-web
 
-Marketing site for **FormCheckMate**, the iOS app that checks squat depth from a video. Next.js
+Marketing site for **FormCheckMate**, the iOS app that checks your lifts from a video. Next.js
 15 App Router, TypeScript, Tailwind v4. Every route is statically generated.
 
 Design spec: `FormCoach/docs/superpowers/specs/2026-08-01-formcheckmate-web-landing-design.md`
@@ -25,22 +25,26 @@ official file in `src/components/ui/AppStoreBadge.tsx`.
 ### 2. `src/screenshots.ts` is the honesty gate
 
 Every screenshot on the site is a real capture from the app, in light and dark
-mode, and is registered in that file. Captured so far: `home` and `placement`.
+mode, and is registered in that file: `start`, `setup`, `result`, `not-scored`
+and `recap`. The Simulator has no camera, so `start`, `result` and `recap` show
+the app's built-in sample data, and the page says "sample numbers" beside the
+ones a visitor could take for a real result. Replace them with captures of a real
+filmed set when you have one.
 
-Still missing: the depth result, the correction card and history. The first two
-need a completed analysis, which needs real side-on squat footage; the Simulator
-has no camera, and the app's debug gallery shows made-up numbers. History needs a
-real history. Until then the site explains depth with a drawing
-(`src/lib/squat.ts`), labelled as a drawing.
+The 3D figures (`public/figures/`) are drawn from the app's own models. The hero
+slider steps through the squat frames; `src/lib/squat-frames.json` holds the hip
+and knee positions for each frame. They are figures, not a recording, and the
+page says so.
 
-The copy follows the app's launch scope (`LaunchScope.swift`): back squat depth
-and a rep count, no score, no other lifts, no AI notes. When the app switches one
-of those on, update `src/content.ts` and `src/legal.ts` with it.
+The copy follows what the app ships today: 13 lifts (three main, ten early), a
+score, what couldn't be checked, and optional AI notes. When the app changes one
+of those, update `src/content.ts`, `src/legal.ts` and `src/support.ts` with it.
 
 To capture from a booted Simulator:
 
 ```bash
-xcrun simctl io booted screenshot public/screenshots/<name>-light.png
+xcrun simctl io booted screenshot <name>-light.png
+cwebp -q 82 <name>-light.png -o public/screenshots/<name>-light.webp
 ```
 
 ### 3. `src/legal.ts` needs a legal review and a contact address
@@ -51,7 +55,10 @@ them**, including what they leave out: the operator's name, a minimum age and a
 governing law.
 
 `config.supportEmail` is null, so no address is shown. Set it to a mailbox that
-receives mail before release.
+receives mail before release: `/support` is the Support URL for App Store Connect,
+and Apple expects a way to contact you there.
+
+`config.ts` also holds the prices. They must match App Store Connect.
 
 The app's in-app text (`LegalDocumentLink.swift`) is a separate, shorter copy
 and still has to be brought in line.
@@ -71,5 +78,5 @@ No environment variables are needed: the site is fully static and talks to no
 backend. The sitemap, canonical links and link previews use the address in
 `resolveSiteUrl()` in `src/config.ts`.
 
-`vercel.json` sets security headers and caches the screenshots for a year, so
-give a changed screenshot a new name.
+`vercel.json` sets security headers and caches the screenshots and figures for a
+year, so give a changed picture a new name.

@@ -15,7 +15,7 @@
       ]
     },
     {
-      "source": "/screenshots/(.*)",
+      "source": "/(screenshots|figures)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -3,7 +3,7 @@ import { config } from "@/config";
 import { hero } from "@/content";
 import "./globals.css";
 
-const title = `${config.appName}: squat depth check on your iPhone`;
+const title = `${config.appName}: film your set, fix one thing`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(config.siteUrl),
