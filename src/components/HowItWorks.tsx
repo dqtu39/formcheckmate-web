@@ -4,7 +4,7 @@ import { Section, SectionHeader } from "./ui/Section";
 
 export function HowItWorks() {
   return (
-    <Section id="how-it-works" className="bg-surface">
+    <Section id="how-it-works">
       <div className="grid items-center gap-14 lg:grid-cols-[1fr_340px] lg:gap-24">
         <div>
           <SectionHeader title={loop.title} intro={loop.intro} />

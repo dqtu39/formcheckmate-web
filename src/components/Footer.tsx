@@ -16,6 +16,9 @@ export function Footer() {
             <Link href="/terms" className="link">
               Terms of Service
             </Link>
+            <Link href="/support" className="link">
+              Support
+            </Link>
             {config.supportEmail && (
               <a href={`mailto:${config.supportEmail}`} className="link">
                 {config.supportEmail}

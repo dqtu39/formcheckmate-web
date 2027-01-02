@@ -6,6 +6,8 @@ const links = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#faq", label: "Questions" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/support", label: "Support" },
 ];
 
 export function Nav() {
@@ -17,9 +19,9 @@ export function Nav() {
       >
         <Wordmark />
 
-        {/* Four anchors on one page don't need a menu button; on a phone they
-            give way to the name and the App Store status. */}
-        <ul className="hidden items-center gap-7 md:flex">
+        {/* On a phone these give way to the name and the App Store status: the
+            page is one scroll, and Privacy and Support are in the footer too. */}
+        <ul className="hidden items-center gap-6 lg:flex">
           {links.map((link) => (
             <li key={link.href}>
               <a

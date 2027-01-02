@@ -30,7 +30,7 @@ export const config = {
   siteUrl: resolveSiteUrl(),
 
   /**
-   * The only contact address on the site (footer and legal pages). Null until
+   * The only contact address on the site (footer, support and legal pages). Null until
    * there is a mailbox that receives mail: nothing is shown in its place.
    */
   supportEmail: null as string | null,
@@ -39,6 +39,8 @@ export const config = {
     annual: "$79.99",
     annualPeriod: "year",
     annualTrialDays: 3,
+    monthly: "$12.99",
+    monthlyPeriod: "month",
     weekly: "$6.99",
     weeklyPeriod: "week",
     freeAnalysesPerWeek: 3,

@@ -5,16 +5,18 @@ import { SHOT_HEIGHT, SHOT_WIDTH, type Shot, shotSrc } from "@/screenshots";
 export function DeviceFrame({
   shot,
   alt,
+  note,
   className = "",
 }: {
   shot: Shot;
   alt: string;
+  /** Shown under the phone, for screens that hold sample numbers. */
+  note?: string;
   className?: string;
 }) {
   return (
-    <div
-      className={`relative rounded-[46px] bg-[#1a1a1d] p-2.5 ring-1 ring-line-strong ${className}`}
-    >
+    <figure className={className}>
+    <div className="relative rounded-[46px] bg-[#1a1a1d] p-2.5 ring-1 ring-line-strong">
       <div className="relative overflow-hidden rounded-[36px]">
         {(["light", "dark"] as const).map((mode) => (
           <Image
@@ -34,5 +36,9 @@ export function DeviceFrame({
         />
       </div>
     </div>
+      {note && (
+        <figcaption className="mt-4 text-center text-sm text-ink-3">{note}</figcaption>
+      )}
+    </figure>
   );
 }
